@@ -1,7 +1,7 @@
 <#
 CMIT-dRMM-REM-DeviceVerification.ps1
 pellis@cmitsolutions.com
-2026.01.02.003
+2026.01.02.004
 
 Description:
 This is a way for windows endpoint devices to send their basic details in to a Teams Channel that your helpdesk has access to.
