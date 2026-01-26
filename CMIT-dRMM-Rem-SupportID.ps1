@@ -1,7 +1,7 @@
 <#
-CMIT-dRMM-REM-DeviceVerification.ps1
+CMIT-dRMM-Rem-SupportID.ps1
 pellis@cmitsolutions.com
-2026.01.02.005
+2026.01.02.007
 
 Description:
 This is a way for windows endpoint devices to send their basic details in to a Teams Channel that your helpdesk has access to.
@@ -19,9 +19,8 @@ Once created, copy the URL and set that in the dRMM Variable
 Install the monitor script and then use this script as the remediation script.
 This is designed for Datto RMM, but aside from the $Site variable, it should work as any other monitor/remediation setup, like Intune.
 #>
-
 $ErrorActionPreference = 'Stop'
-
+$ScriptVersion = "2026.01.02.007"
 $BaseDir        = 'C:\CMIT'
 $ScriptPath     = Join-Path $BaseDir 'Send-DeviceVerification.ps1'
 
@@ -47,7 +46,7 @@ if (-not (Test-Path $BaseDir)) {
 # Build the deployed script content (webhook injected here)
 $ScriptContent = @"
 `$ErrorActionPreference = 'Stop'
-
+`$ScriptVersionSub = '$ScriptVersion'
 `$WebhookURL = '$WebhookUrl'
 
 `$device = `$env:COMPUTERNAME
