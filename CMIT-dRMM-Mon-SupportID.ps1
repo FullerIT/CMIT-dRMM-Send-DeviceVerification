@@ -44,14 +44,18 @@ $match = [regex]::Match(
 )
 
 if (-not $match.Success) {
+    <-Start Result->
     Write-Output "NON-COMPLIANT: ScriptVersion marker not found in $ScriptPath"
+    <-End Result->
     exit 1
 }
 
 $installedVersion = $match.Groups[1].Value.Trim()
 
 if ($installedVersion -ne $ExpectedVersion) {
+    <-Start Result->
     Write-Output "NON-COMPLIANT: Version mismatch. Installed=$installedVersion Expected=$ExpectedVersion"
+    <-End Result->
     exit 1
 }
 
@@ -61,9 +65,13 @@ if (-not (Test-Path -Path $DesktopShortcutPath)) { $missing += "Desktop shortcut
 if (-not (Test-Path -Path $StartMenuShortcutPath)) { $missing += "Start Menu shortcut missing" }
 
 if ($missing.Count -gt 0) {
+    <-Start Result->
     Write-Output "NON-COMPLIANT: $($missing -join '; ')"
+    <-End Result->
     exit 1
+    
 }
-
+<-Start Result->
 Write-Output "COMPLIANT: Version ok ($installedVersion) and shortcuts present."
+<-End Result->
 #exit 0
