@@ -1,7 +1,17 @@
 <#
 CMIT-dRMM-REM-DeviceVerification.ps1
 pellis@cmitsolutions.com
-2026.01.02.001
+2026.01.02.003
+
+Description:
+This is a way for windows endpoint devices to send their basic details in to a Teams Channel that your helpdesk has access to.
+This helps when the end user can't be easily directed through the menu options, this might not help uses that have chaos for a desktop.
+
+Changelog: Added icon
+
+Required setup steps:
+Make a new Channel to receive this data from your endpoint devices.
+On the channel
 
 #>
 
@@ -9,12 +19,13 @@ $ErrorActionPreference = 'Stop'
 
 $BaseDir      = 'C:\CMIT'
 $ScriptPath   = Join-Path $BaseDir 'Send-DeviceVerification.ps1'
-$ShortcutPath = Join-Path $env:PUBLIC 'Desktop\Send Device Verification.lnk'
+$ShortcutPath = Join-Path $env:PUBLIC 'Desktop\Support ID.lnk'
 
 $WebhookUrl = [Environment]::GetEnvironmentVariable('WebHookURL', 'Process')
 if ([string]::IsNullOrWhiteSpace($WebhookUrl)) {
-    throw "Missing required env var '$EnvVarName'. Provide it via RMM at install time."
+    throw "Missing required env var '$WebhookUrl'. Provide it via RMM at install time."
 }
+$SiteVar = [Environment]::GetEnvironmentVariable('CS_PROFILE_NAME', 'Process')
 
 if (-not (Test-Path $BaseDir)) {
     New-Item -Path $BaseDir -ItemType Directory -Force | Out-Null
@@ -24,13 +35,11 @@ if (-not (Test-Path $BaseDir)) {
 $ScriptContent = @"
 `$ErrorActionPreference = 'Stop'
 
-`$ErrorActionPreference = 'Stop'
-
 `$WebhookURL = '$WebhookUrl'
 
 `$device = `$env:COMPUTERNAME
 `$user   = `$env:USERNAME
-`$site = `$env:CS_PROFILE_NAME
+`$site = '$SiteVar'
 `$ts     = (Get-Date -Format s)
 `$os     = [System.Environment]::OSVersion.VersionString
 
@@ -80,8 +89,8 @@ $lnk = $wsh.CreateShortcut($ShortcutPath)
 $lnk.TargetPath = $PowerShellExe
 $lnk.Arguments  = $Arguments
 $lnk.WorkingDirectory = $BaseDir
-$lnk.IconLocation = "$PowerShellExe,0"
-$lnk.Description = "Send Device Verification to Teams"
+$lnk.IconLocation = "$env:WINDIR\System32\imageres.dll,76"
+$lnk.Description = "Send Support ID to CMIT"
 $lnk.Save()
 
 Write-Output "INSTALLED: $ScriptPath and shortcut with args"
