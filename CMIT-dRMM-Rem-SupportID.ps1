@@ -1,7 +1,7 @@
 <#
 CMIT-dRMM-Rem-SupportID.ps1
 pellis@cmitsolutions.com
-2026.01.02.007
+2026.01.28.001
 
 Description:
 This is a way for windows endpoint devices to send their basic details in to a Teams Channel that your helpdesk has access to.
@@ -54,6 +54,7 @@ $ScriptContent = @"
 `$site   = '$SiteVar'
 `$ts     = (Get-Date -Format s)
 `$os     = [System.Environment]::OSVersion.VersionString
+`$udf1   = '$env:UDF_1'
 
 `$makeModel = Get-CimInstance Win32_ComputerSystem | ForEach-Object { "`$(`$_.Manufacturer) `$(`$_.Model)" }
 
@@ -78,6 +79,7 @@ $ScriptContent = @"
                     @{ type = "TextBlock"; text = "Operating System: `$os" }
                     @{ type = "TextBlock"; text = "Make & Model: `$makeModel" }
                     @{ type = "TextBlock"; text = "IP Address: `$ip" }
+                    @{ type = "TextBlock"; text = "SC Remote: `$udf1" }
                 )
             }
         }
@@ -124,4 +126,3 @@ New-OrReplaceShortcut -Path $StartMenuShortcutPath
 
 Write-Output "INSTALLED: $ScriptPath; Desktop shortcut: $DesktopShortcutPath; Start Menu shortcut: $StartMenuShortcutPath"
 exit 0
-``

@@ -1,7 +1,7 @@
 <#
 CMIT-dRMM-Mon-SupportID.ps1
 pellis@cmitsolutions.com
-2026.01.02.007
+2026.01.28.001
 
 Exit 0 = OK
 Exit 1 = Needs remediation
@@ -29,7 +29,9 @@ $StartMenuShortcutPath = Join-Path $env:ProgramData 'Microsoft\Windows\Start Men
 
 # 1) Ensure script exists
 if (-not (Test-Path -Path $ScriptPath)) {
+    Write-Host "<-Start Result->"
     Write-Output "NON-COMPLIANT: Missing script: $ScriptPath"
+    Write-Host "<-End Result->"
     exit 1
 }
 
@@ -44,18 +46,18 @@ $match = [regex]::Match(
 )
 
 if (-not $match.Success) {
-    <-Start Result->
+    Write-Host "<-Start Result->"
     Write-Output "NON-COMPLIANT: ScriptVersion marker not found in $ScriptPath"
-    <-End Result->
+    Write-Host "<-End Result->"
     exit 1
 }
 
 $installedVersion = $match.Groups[1].Value.Trim()
 
 if ($installedVersion -ne $ExpectedVersion) {
-    <-Start Result->
+    Write-Host "<-Start Result->"
     Write-Output "NON-COMPLIANT: Version mismatch. Installed=$installedVersion Expected=$ExpectedVersion"
-    <-End Result->
+    Write-Host "<-End Result->"
     exit 1
 }
 
@@ -65,13 +67,13 @@ if (-not (Test-Path -Path $DesktopShortcutPath)) { $missing += "Desktop shortcut
 if (-not (Test-Path -Path $StartMenuShortcutPath)) { $missing += "Start Menu shortcut missing" }
 
 if ($missing.Count -gt 0) {
-    <-Start Result->
+    Write-Host "<-Start Result->"
     Write-Output "NON-COMPLIANT: $($missing -join '; ')"
-    <-End Result->
+    Write-Host "<-End Result->"
     exit 1
     
 }
-<-Start Result->
+Write-Host "<-Start Result->"
 Write-Output "COMPLIANT: Version ok ($installedVersion) and shortcuts present."
-<-End Result->
-#exit 0
+Write-Host "<-End Result->"
+exit 0
